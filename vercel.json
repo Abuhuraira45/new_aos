@@ -1,2 +1,280 @@
-{"headers":[{"source":"/(.*)","headers":[{"key":"X-Robots-Tag","value":"noindex, nofollow"}]}]}
-
+{
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/about",
+      "destination": "/#team",
+      "permanent": true
+    },
+    {
+      "source": "/services",
+      "destination": "/#departments",
+      "permanent": true
+    },
+    {
+      "source": "/get-a-quote",
+      "destination": "/quote",
+      "permanent": true
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy-policy",
+      "permanent": true
+    },
+    {
+      "source": "/posts",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/categories",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/category/:slug",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/projects.html",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/blog.html",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog-vessel-design-brief.html",
+      "destination": "/blog/vessel-design-brief",
+      "permanent": true
+    },
+    {
+      "source": "/blog-stability-performance.html",
+      "destination": "/blog/stability-performance",
+      "permanent": true
+    },
+    {
+      "source": "/faq.html",
+      "destination": "/faq",
+      "permanent": true
+    },
+    {
+      "source": "/careers.html",
+      "destination": "/careers",
+      "permanent": true
+    },
+    {
+      "source": "/contact.html",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/quote.html",
+      "destination": "/quote",
+      "permanent": true
+    },
+    {
+      "source": "/blog-sustainable-yacht-design.html",
+      "destination": "/blog/sustainable-yacht-design",
+      "permanent": true
+    },
+    {
+      "source": "/blog-commercial-ship-design.html",
+      "destination": "/blog/commercial-ship-design",
+      "permanent": true
+    },
+    {
+      "source": "/blog-offshore-vessel-requirements.html",
+      "destination": "/blog/offshore-vessel-requirements",
+      "permanent": true
+    },
+    {
+      "source": "/blog-luxury-yacht-interior.html",
+      "destination": "/blog/luxury-yacht-interior",
+      "permanent": true
+    },
+    {
+      "source": "/blog-maritime-safety.html",
+      "destination": "/blog/maritime-safety",
+      "permanent": true
+    },
+    {
+      "source": "/blog-advanced-materials.html",
+      "destination": "/blog/advanced-materials",
+      "permanent": true
+    },
+    {
+      "source": "/blog-iso-12215-yacht-scantling-guide.html",
+      "destination": "/blog/iso-12215-yacht-scantling-guide",
+      "permanent": true
+    },
+    {
+      "source": "/blog-concept-design-mistakes.html",
+      "destination": "/blog/concept-design-mistakes",
+      "permanent": true
+    },
+    {
+      "source": "/blog-pre-design-checklist.html",
+      "destination": "/blog/pre-design-checklist",
+      "permanent": true
+    },
+    {
+      "source": "/blog-houseboat-design-naval-architecture.html",
+      "destination": "/blog/houseboat-design-naval-architecture",
+      "permanent": true
+    },
+    {
+      "source": "/privacy-policy.html",
+      "destination": "/privacy-policy",
+      "permanent": true
+    },
+    {
+      "source": "/blog-houseboat-pontoon-design-redesign-case-study.html",
+      "destination": "/blog/houseboat-pontoon-design-redesign-case-study",
+      "permanent": true
+    },
+    {
+      "source": "/blog-ship-cfd-hull-design-comparison.html",
+      "destination": "/blog/ship-cfd-hull-design-comparison",
+      "permanent": true
+    },
+    {
+      "source": "/blog-two-quotes-for-the-same-custom-yacht-why-are-they-so-different.html",
+      "destination": "/blog/two-quotes-for-the-same-custom-yacht-why-are-they-so-different",
+      "permanent": true
+    },
+    {
+      "source": "/blog-can-a-12-m-charter-catamaran-add-seats-and-keep-its-open-deck.html",
+      "destination": "/blog/can-a-12-m-charter-catamaran-add-seats-and-keep-its-open-deck",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/projects",
+      "destination": "/projects.html"
+    },
+    {
+      "source": "/blog",
+      "destination": "/blog.html"
+    },
+    {
+      "source": "/blog/vessel-design-brief",
+      "destination": "/blog-vessel-design-brief.html"
+    },
+    {
+      "source": "/blog/stability-performance",
+      "destination": "/blog-stability-performance.html"
+    },
+    {
+      "source": "/faq",
+      "destination": "/faq.html"
+    },
+    {
+      "source": "/careers",
+      "destination": "/careers.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact.html"
+    },
+    {
+      "source": "/quote",
+      "destination": "/quote.html"
+    },
+    {
+      "source": "/blog/sustainable-yacht-design",
+      "destination": "/blog-sustainable-yacht-design.html"
+    },
+    {
+      "source": "/blog/commercial-ship-design",
+      "destination": "/blog-commercial-ship-design.html"
+    },
+    {
+      "source": "/blog/offshore-vessel-requirements",
+      "destination": "/blog-offshore-vessel-requirements.html"
+    },
+    {
+      "source": "/blog/luxury-yacht-interior",
+      "destination": "/blog-luxury-yacht-interior.html"
+    },
+    {
+      "source": "/blog/maritime-safety",
+      "destination": "/blog-maritime-safety.html"
+    },
+    {
+      "source": "/blog/advanced-materials",
+      "destination": "/blog-advanced-materials.html"
+    },
+    {
+      "source": "/blog/iso-12215-yacht-scantling-guide",
+      "destination": "/blog-iso-12215-yacht-scantling-guide.html"
+    },
+    {
+      "source": "/blog/concept-design-mistakes",
+      "destination": "/blog-concept-design-mistakes.html"
+    },
+    {
+      "source": "/blog/pre-design-checklist",
+      "destination": "/blog-pre-design-checklist.html"
+    },
+    {
+      "source": "/blog/houseboat-design-naval-architecture",
+      "destination": "/blog-houseboat-design-naval-architecture.html"
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/privacy-policy.html"
+    },
+    {
+      "source": "/blog/houseboat-pontoon-design-redesign-case-study",
+      "destination": "/blog-houseboat-pontoon-design-redesign-case-study.html"
+    },
+    {
+      "source": "/blog/ship-cfd-hull-design-comparison",
+      "destination": "/blog-ship-cfd-hull-design-comparison.html"
+    },
+    {
+      "source": "/blog/two-quotes-for-the-same-custom-yacht-why-are-they-so-different",
+      "destination": "/blog-two-quotes-for-the-same-custom-yacht-why-are-they-so-different.html"
+    },
+    {
+      "source": "/blog/can-a-12-m-charter-catamaran-add-seats-and-keep-its-open-deck",
+      "destination": "/blog-can-a-12-m-charter-catamaran-add-seats-and-keep-its-open-deck.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*\\.vercel\\.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/assets/optimized/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ]
+}
