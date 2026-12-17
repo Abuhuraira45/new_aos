@@ -155,6 +155,11 @@
       "source": "/blog-can-a-12-m-charter-catamaran-add-seats-and-keep-its-open-deck.html",
       "destination": "/blog/can-a-12-m-charter-catamaran-add-seats-and-keep-its-open-deck",
       "permanent": true
+    },
+    {
+      "source": "/blog-can-the-same-landing-craft-carry-more-payload-into-shallow-water.html",
+      "destination": "/blog/can-the-same-landing-craft-carry-more-payload-into-shallow-water",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -249,6 +254,10 @@
     {
       "source": "/blog/can-a-12-m-charter-catamaran-add-seats-and-keep-its-open-deck",
       "destination": "/blog-can-a-12-m-charter-catamaran-add-seats-and-keep-its-open-deck.html"
+    },
+    {
+      "source": "/blog/can-the-same-landing-craft-carry-more-payload-into-shallow-water",
+      "destination": "/blog-can-the-same-landing-craft-carry-more-payload-into-shallow-water.html"
     }
   ],
   "headers": [
