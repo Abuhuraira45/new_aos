@@ -2,7 +2,9 @@
 const assert=require('node:assert/strict');
 const {execFileSync}=require('node:child_process');
 const path=require('node:path');
-const {verify,hash}=require('./verify-workspace.cjs');
+const {verify}=require('./verify-workspace.cjs');
+const fs=require('node:fs');
+const crypto=require('node:crypto');
 const {check}=require('./check-live.cjs');
 const repo=path.resolve(__dirname,'..');
 const origin='https://github.com/Abuhuraira45/new_aos.git';
@@ -10,11 +12,18 @@ const git=(...args)=>execFileSync('git',args,{cwd:repo,env:{...process.env,GIT_T
 const value=(...args)=>git(...args).toString().trim();
 function matchTree(site,commit) {
   assert(/^[a-f0-9]{40}$/.test(commit),'Expected a full commit SHA');
-  const tree=value('ls-tree','-r','--name-only',commit).split('\n').filter(name=>
+  const blobs=new Map(value('ls-tree','-r',commit).split('\n').map(line=>{
+    const [meta,name]=line.split('\t');
+    return [name,meta];
+  }));
+  const tree=[...blobs.keys()].filter(name=>
     !/^(?:tools\/|legacy-generator\/|docs\/|README\.md$|\.vercelignore$|\.gitignore$)/.test(name));
   assert.deepEqual(tree.sort(),site.manifest.map(item=>item.file).sort(),'Unclassified files or missing public paths');
   for (const item of site.manifest) {
-    assert.equal(hash(git('show',commit+':'+item.file)),item.sha256,'Uncommitted or different file '+item.file);
+    const bytes=fs.readFileSync(path.join(repo,item.file));
+    assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),item.sha256,item.file);
+    const oid=crypto.createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+    assert.equal(blobs.get(item.file),'100644 blob '+oid,'Different Git file '+item.file);
   }
 }
 async function sync(id,expected,mode,proof) {
