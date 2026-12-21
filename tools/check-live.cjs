@@ -38,7 +38,7 @@ async function request(url) {
 }
 
 async function check(id,proofPath,{preview=false, get=request}={}) {
-  const site=verify({production:!preview});
+  const site=verify({production:!preview,preview});
   assert(proofPath,'Supply the freshly checked Vercel evidence JSON path');
   const proof=JSON.parse(fs.readFileSync(proofPath,'utf8'));
   compareFiles(site,proof,id,preview);

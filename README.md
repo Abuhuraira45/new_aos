@@ -13,4 +13,6 @@ For EVIDENCE use a fresh JSON file outside the repo from the authenticated Verce
 
 For a clean local export run `node tools/build-production.cjs` with a new output directory outside this repository. It copies only verified files. Do not deploy directly from the checkout or promote an older preview. Only the files in the verifier's returned manifest belong in a deployment. Never upload the entire checkout. The ignore file is an additional precaution for CLI use. Leave [archived code](legacy-generator/) disabled.
 
+For protected review only, run `node tools/build-protected-review.cjs OUTPUT` with a fresh directory outside the repository. This includes the noindex design page and its links together. Never promote this preview. The production export omits the page and uses the portfolio card instead.
+
 [Proposed blog review workflow](docs/blog-workflow.md)

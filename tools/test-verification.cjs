@@ -28,4 +28,22 @@ for (const file of fs.readdirSync(archive).filter(f=>f.endsWith('.cjs'))) {
   const source = fs.readFileSync(path.join(archive,file),'utf8');
   assert(source.startsWith("throw new Error('Retired generator."),file);
 }
-console.log('PASS: manifest, target, draft and archive safeguards');
+const review = require('./hydrofoil-review.cjs');
+const checked = verify({preview:true});
+assert.throws(()=>verify({preview:true,production:true}));
+assert(!production.routes.has(review.route));
+assert.equal(checked.routes.get(review.route),review.file);
+assert.deepEqual(checked.indexed,production.indexed);
+const design = checked.overlay.get(review.file).toString();
+for (const [,value] of review.facts) {
+  assert.throws(()=>review.checkDesign(design.replace('>'+value+'<','>incorrect<')));
+}
+for (const term of ['Illustrative rendering','noindex','Design speed target:']) {
+  assert.throws(()=>review.checkDesign(design.replaceAll(term,'')));
+}
+assert.throws(()=>review.checkPage('<p>[CLIENT TO CONFIRM: photo]</p>','example'));
+for (const page of review.links) {
+  assert(checked.overlay.get(page).toString().includes('href="'+review.route+'"'));
+  assert(fs.readFileSync(path.join(__dirname,'..',page),'utf8').includes('href="/projects#plywood-hydrofoil-catamaran"'));
+}
+console.log('PASS: manifest, target, draft, archive, six design facts, rendering, placeholders and links');
