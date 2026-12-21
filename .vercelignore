@@ -1,0 +1,7 @@
+legacy-generator/
+tools/
+docs/
+README.md
+.git/
+.github/
+.vercelignore
