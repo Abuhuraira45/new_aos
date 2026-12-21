@@ -17,7 +17,7 @@ function matchTree(site,commit) {
     return [name,meta];
   }));
   const tree=[...blobs.keys()].filter(name=>
-    !/^(?:tools\/|legacy-generator\/|docs\/|README\.md$|\.vercelignore$|\.gitignore$)/.test(name));
+    !/^(?:drafts\/|tools\/|legacy-generator\/|docs\/|README\.md$|\.vercelignore$|\.gitignore$)/.test(name));
   assert.deepEqual(tree.sort(),site.manifest.map(item=>item.file).sort(),'Unclassified files or missing public paths');
   for (const item of site.manifest) {
     const bytes=fs.readFileSync(path.join(repo,item.file));

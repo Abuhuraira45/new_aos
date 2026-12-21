@@ -167,11 +167,6 @@
       "permanent": true
     },
     {
-      "source": "/hydrofoil-diving-boat.html",
-      "destination": "/projects/hydrofoil-diving-boat",
-      "permanent": true
-    },
-    {
       "source": "/catamaran-design.html",
       "destination": "/catamaran-design",
       "permanent": true
@@ -281,10 +276,6 @@
     {
       "source": "/work-boat-design",
       "destination": "/work-boat-design.html"
-    },
-    {
-      "source": "/projects/hydrofoil-diving-boat",
-      "destination": "/hydrofoil-diving-boat.html"
     },
     {
       "source": "/catamaran-design",

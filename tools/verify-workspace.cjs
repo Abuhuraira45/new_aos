@@ -8,13 +8,14 @@ const origin = 'https://architectsofthesea.com';
 const hash = (bytes, algo = 'sha256') => crypto.createHash(algo).update(bytes).digest('hex');
 const read = file => fs.readFileSync(path.join(root, file));
 const text = file => read(file).toString('utf8');
-const draftRoutes = new Set(['/projects/hydrofoil-diving-boat']);
 const standalone = ['index.html','robots.txt','sitemap.xml','vercel.json','analytics-events.js',
   'consent.js','app.js','booking.js','contact-config.js','projects-data.js','projects-page.js',
   'request-forms.js','styles.css','tab-attention.js'];
 
 function verify({production = false} = {}) {
   const config = JSON.parse(text('vercel.json'));
+  assert(/^drafts\/$/m.test(text('.vercelignore')), 'Missing draft exclusion');
+  assert(!/\/drafts(?:\/|")/i.test(JSON.stringify(config)), 'Draft routing is forbidden');
   const routes = new Map([['/', 'index.html']]);
   for (const {source, destination} of config.rewrites) {
     assert(/^\/[a-z0-9/-]+$/.test(source) && /^\/[a-z0-9-]+\.html$/.test(destination), source);
@@ -52,14 +53,12 @@ function verify({production = false} = {}) {
   require('./test-consent.cjs')(consent);
   const robots = text('robots.txt');
   assert(robots.includes('Allow: /') && robots.includes(origin+'/sitemap.xml') && !/^Disallow:\s*\/\s*$/mi.test(robots));
-  const indexed = [], drafts = [], images = new Set();
+  const indexed = [], images = new Set();
   for (const [route,file] of routes) {
     const html = text(file), url = origin+route;
-    const draft = /<meta\b[^>]*\bnoindex\b/i.test(html);
-    assert.equal(draft,draftRoutes.has(route),'Unexpected draft status '+route);
-    if (draft) drafts.push(route);
-    else indexed.push(url);
-    assert(!production || (!draft && !html.includes('[CLIENT TO CONFIRM')), 'Unapproved page '+route);
+    assert(!/<meta\b[^>]*\bnoindex\b/i.test(html),'Move unpublished pages to drafts/ '+route);
+    indexed.push(url);
+    assert(!production || !html.includes('[CLIENT TO CONFIRM'), 'Unapproved page '+route);
     assert.equal((html.match(/<h1\b/gi)||[]).length,1,route);
     assert.equal((html.match(/rel="canonical"/g)||[]).length,1,route);
     assert(html.includes('rel="canonical" href="'+url+'"'),route);
@@ -82,7 +81,7 @@ function verify({production = false} = {}) {
     assert(!/"(?:FAQPage|HowTo)"/.test(JSON.stringify(schemas)),route);
     if (route === '/') assert(types.includes('Organization') && types.includes('WebSite') && html.includes('msvalidate.01'));
     else assert(types.includes('BreadcrumbList') && html.includes('aria-label="Breadcrumb"'),route);
-    if (route.startsWith('/blog/') && !draft) {
+    if (route.startsWith('/blog/')) {
       assert(schemas.some(s=>s['@type']==='Article' && s.mainEntityOfPage===url && s.author?.name && s.image && s.datePublished),route);
       assert(text('blog.html').includes('href="'+route+'"'),route);
     }
@@ -98,10 +97,10 @@ function verify({production = false} = {}) {
     const card=normalize(projects.split('id="'+p.id+'"')[1].split('</article>')[0]);
     for (const field of [p.title,p.description,...p.specs.flat()]) assert(card.includes(normalize(field)),p.id);
   }
-  return {manifest, routes, drafts, indexed};
+  return {manifest, routes, indexed};
 }
 module.exports = {verify, origin, hash};
 if (require.main === module) {
   const r = verify({production:process.argv.includes('--production')});
-  console.log({files:r.manifest.length, pages:r.routes.size, indexed:r.indexed.length, drafts:r.drafts});
+  console.log({files:r.manifest.length, pages:r.routes.size, indexed:r.indexed.length});
 }

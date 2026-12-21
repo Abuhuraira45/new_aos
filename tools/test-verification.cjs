@@ -18,7 +18,11 @@ for (const patch of [
   {files:preview.files.map(f=>f.path==='src/vercel.json'?{...f,uid:'wrong'}:f)}
 ]) assert.throws(()=>compareFiles(site,{...preview,...patch},id,true));
 assert.throws(()=>compareFiles(site,preview,id,false));
-if (site.drafts.length) assert.throws(()=>verify({production:true}),/Unapproved page/);
+const production = verify({production:true});
+assert(!production.manifest.some(item=>item.file.startsWith('drafts/')));
+assert.equal(production.routes.size, production.indexed.length);
+const leaked = {...preview, files:[...preview.files, {path:'src/drafts/example.html',uid:'extra'}]};
+assert.throws(()=>compareFiles(production,leaked,id,true), /file count/);
 const archive = path.join(__dirname,'../legacy-generator');
 for (const file of fs.readdirSync(archive).filter(f=>f.endsWith('.cjs'))) {
   const source = fs.readFileSync(path.join(archive,file),'utf8');
