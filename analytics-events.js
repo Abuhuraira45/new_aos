@@ -14,7 +14,7 @@
   // All values are fixed categories. Never copy form fields, link URLs or Calendly payloads.
   function emit(event, fields = {}) {
     try {
-      if (!enabled) return;
+      if (!enabled || !window.aosAnalyticsAllowed) return;
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({event, aos_form_type:'', aos_contact_method:'', aos_link_location:'', aos_page_type:pageType(), ...fields});
     } catch { /* Measurement must never interrupt the visitor's action. */ }

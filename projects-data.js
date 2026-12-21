@@ -290,6 +290,7 @@ window.AOS_PROJECTS = [
   },
   {
     "id": "plywood-hydrofoil-catamaran",
+    "designPage": "/projects/hydrofoil-diving-boat",
     "title": "Plywood hydrofoil catamaran",
     "category": "Multihulls",
     "image": "./assets/project-plywood-hydrofoil-catamaran-hero.webp",

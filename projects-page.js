@@ -24,7 +24,7 @@
       `<p class="project-detail-note"><a href="${escape(url)}">${escape(label)}</a></p>`
     ).join('');
 
-    return `<article class="catalog-card" id="${escape(project.id)}"><img src="${escape(project.image)}" alt="${escape(alt)}" width="${escape(width)}" height="${escape(height)}"${captionReference}${loading}><div class="catalog-copy"><p class="small-label">${escape(project.category)}</p><h2>${escape(project.title)}</h2><p>${escape(project.description)}</p>${caption}<details><summary>Project specifications <span aria-hidden="true">+</span></summary><dl>${specs}</dl>${notes}${sheet}${additionalViews}</details></div></article>`;
+    return `<article class="catalog-card" id="${escape(project.id)}"><img src="${escape(project.image)}" alt="${escape(alt)}" width="${escape(width)}" height="${escape(height)}"${captionReference}${loading}><div class="catalog-copy"><p class="small-label">${escape(project.category)}</p><h2>${escape(project.title)}</h2><p>${escape(project.description)}</p>${caption}${project.designPage ? `<p class="project-detail-note"><a href="${escape(project.designPage)}">View the diving boat design</a></p>` : ""}<details><summary>Project specifications <span aria-hidden="true">+</span></summary><dl>${specs}</dl>${notes}${sheet}${additionalViews}</details></div></article>`;
   }
 
   if (Array.isArray(window.AOS_PROJECTS) && window.AOS_PROJECTS.length) {
