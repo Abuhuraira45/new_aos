@@ -6,14 +6,28 @@ const crypto = require('node:crypto');
 const root = path.resolve(__dirname, '..');
 const origin = 'https://architectsofthesea.com';
 const hash = (bytes, algo = 'sha256') => crypto.createHash(algo).update(bytes).digest('hex');
-const read = file => fs.readFileSync(path.join(root, file));
-const text = file => read(file).toString('utf8');
+const review = require('./hydrofoil-review.cjs');
+const source = file => fs.readFileSync(path.join(root, file),'utf8');
 const standalone = ['index.html','robots.txt','sitemap.xml','vercel.json','analytics-events.js',
   'consent.js','app.js','booking.js','contact-config.js','projects-data.js','projects-page.js',
   'request-forms.js','styles.css','tab-attention.js'];
 
-function verify({production = false} = {}) {
-  const config = JSON.parse(text('vercel.json'));
+function verify({production = false, preview = false} = {}) {
+  assert(!(production && preview),'Cannot export a review as production');
+  const config = JSON.parse(source('vercel.json'));
+  assert(!JSON.stringify(config).includes('hydrofoil-diving-boat'), 'Review route in public configuration');
+  let overlay = new Map();
+  if (!production) {
+    for (const name of fs.readdirSync(path.join(root,'drafts'),{recursive:true})) {
+      if (name.endsWith('.html')) review.checkPage(source('drafts/'+name),name);
+    }
+    assert(fs.lstatSync(path.join(root,'drafts',review.file)).isFile());
+    const design = source('drafts/'+review.file);
+    review.checkDesign(design);
+    if (preview) overlay = review.reviewFiles(source,config,design);
+  }
+  const read = file => overlay.get(file) ?? fs.readFileSync(path.join(root,file));
+  const text = file => read(file).toString('utf8');
   assert(/^drafts\/$/m.test(text('.vercelignore')), 'Missing draft exclusion');
   assert(!/\/drafts(?:\/|")/i.test(JSON.stringify(config)), 'Draft routing is forbidden');
   const routes = new Map([['/', 'index.html']]);
@@ -36,12 +50,13 @@ function verify({production = false} = {}) {
       files.add(name);
     }
   }
-  assert.deepEqual(fs.readdirSync(root).filter(f=>f.endsWith('.html')).sort(), [...routes.values()].sort());
+  assert.deepEqual(fs.readdirSync(root).filter(f=>f.endsWith('.html')).sort(), [...routes.values()].filter(f=>f!==review.file).sort());
   const manifest = [...files].sort().map(file => {
-    assert(fs.lstatSync(path.join(root,file)).isFile(), file);
+    if (!overlay.has(file)) assert(fs.lstatSync(path.join(root,file)).isFile(), file);
     const bytes = read(file);
     if (!file.startsWith('assets/')) {
       const body = bytes.toString();
+      if (!preview) assert(!body.includes('hydrofoil-diving-boat'), 'Draft reference in '+file);
       assert(!/BEGIN [A-Z ]*PRIVATE KEY|sb_secret_|gh[pousr]_[\w-]{20}|github_pat_|sk-[A-Za-z0-9_-]{24}|[a-z]:[\\/]Codex[\\/]|service_role|Bearer [\w.-]{18}/i.test(body),file);
       if (file === 'contact-config.js') assert(/"apikey":\s*"sb_publishable_[\w-]+"/.test(body));
     }
@@ -56,9 +71,14 @@ function verify({production = false} = {}) {
   const indexed = [], images = new Set();
   for (const [route,file] of routes) {
     const html = text(file), url = origin+route;
-    assert(!/<meta\b[^>]*\bnoindex\b/i.test(html),'Move unpublished pages to drafts/ '+route);
-    indexed.push(url);
-    assert(!production || !html.includes('[CLIENT TO CONFIRM'), 'Unapproved page '+route);
+    review.checkPage(html,file);
+    if (route === review.route) {
+      assert(preview);
+      review.checkDesign(html);
+    } else {
+      assert(!/<meta\b[^>]*\bnoindex\b/i.test(html),'Move unpublished pages to drafts/ '+route);
+      indexed.push(url);
+    }
     assert.equal((html.match(/<h1\b/gi)||[]).length,1,route);
     assert.equal((html.match(/rel="canonical"/g)||[]).length,1,route);
     assert(html.includes('rel="canonical" href="'+url+'"'),route);
@@ -97,7 +117,7 @@ function verify({production = false} = {}) {
     const card=normalize(projects.split('id="'+p.id+'"')[1].split('</article>')[0]);
     for (const field of [p.title,p.description,...p.specs.flat()]) assert(card.includes(normalize(field)),p.id);
   }
-  return {manifest, routes, indexed};
+  return {manifest, routes, indexed, overlay};
 }
 module.exports = {verify, origin, hash};
 if (require.main === module) {
