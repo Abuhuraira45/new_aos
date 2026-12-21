@@ -160,6 +160,11 @@
       "source": "/blog-can-the-same-landing-craft-carry-more-payload-into-shallow-water.html",
       "destination": "/blog/can-the-same-landing-craft-carry-more-payload-into-shallow-water",
       "permanent": true
+    },
+    {
+      "source": "/blog-does-the-stability-booklet-cover-how-your-workboat-is-loaded-today.html",
+      "destination": "/blog/does-the-stability-booklet-cover-how-your-workboat-is-loaded-today",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -258,6 +263,10 @@
     {
       "source": "/blog/can-the-same-landing-craft-carry-more-payload-into-shallow-water",
       "destination": "/blog-can-the-same-landing-craft-carry-more-payload-into-shallow-water.html"
+    },
+    {
+      "source": "/blog/does-the-stability-booklet-cover-how-your-workboat-is-loaded-today",
+      "destination": "/blog-does-the-stability-booklet-cover-how-your-workboat-is-loaded-today.html"
     }
   ],
   "headers": [
