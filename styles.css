@@ -155,3 +155,7 @@ html{scroll-padding-top:0}
   object-fit: contain;
   background: #dce7e9;
 }
+
+.cookie-panel{position:fixed;z-index:9999;bottom:1rem;right:1rem;width:min(370px,calc(100% - 2rem));padding:16px;background:white;color:#142932;border:1px solid #c2d9db;border-radius:16px;box-shadow:0 8px 30px #1233;font:15px/1.4 Arial,sans-serif}
+.cookie-panel p{margin:0 0 10px}.cookie-panel a,.cookie-settings{text-decoration:underline}.cookie-settings{color:inherit;background:none;border:none;cursor:pointer}
+.cookie-panel button{background:#006b74;color:white;border:none;border-radius:30px;padding:10px 20px;cursor:pointer}
